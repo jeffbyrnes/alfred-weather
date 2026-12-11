@@ -71,7 +71,7 @@ func TestOpenWeatherForecast(t *testing.T) {
 		OpenWeatherKey: key,
 		Location:       Location{Name: "London", Latitude: 51.5, Longitude: -0.1},
 		Units:          unitsMetric,
-		TimeFormat:     TimeFormats[0],
+		TimeFormat:     defaultTimeFormat,
 	}
 
 	_, w, err := getWeather("")

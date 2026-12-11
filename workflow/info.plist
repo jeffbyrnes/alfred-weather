@@ -71,19 +71,6 @@
 					<false></false>
 				</dict>
 			</array>
-			<key>C3603D8F-CBB2-4A62-AB29-CE0E460F88B3</key>
-			<array>
-				<dict>
-					<key>destinationuid</key>
-					<string>E3E023A5-3208-4089-923A-B09497B147D9</string>
-					<key>modifiers</key>
-					<integer>0</integer>
-					<key>modifiersubtext</key>
-					<string></string>
-					<key>vitoclose</key>
-					<true></true>
-				</dict>
-			</array>
 			<key>D04E666C-E3F4-4059-8DFE-8B4B566D72D8</key>
 			<array>
 				<dict>
@@ -306,49 +293,6 @@
 			<dict>
 				<key>config</key>
 				<dict>
-					<key>alfredfiltersresults</key>
-					<false></false>
-					<key>argumenttype</key>
-					<integer>1</integer>
-					<key>escaping</key>
-					<integer>0</integer>
-					<key>keyword</key>
-					<string>wto</string>
-					<key>queuedelaycustom</key>
-					<integer>3</integer>
-					<key>queuedelayimmediatelyinitially</key>
-					<true></true>
-					<key>queuedelaymode</key>
-					<integer>0</integer>
-					<key>queuemode</key>
-					<integer>2</integer>
-					<key>runningsubtext</key>
-					<string>Thinking...</string>
-					<key>script</key>
-					<string>./alfred-weather &#34;$1&#34; &#34;{\&#34;keyword\&#34;:\&#34;options\&#34;}&#34;</string>
-					<key>scriptargtype</key>
-					<integer>1</integer>
-					<key>scriptfile</key>
-					<string></string>
-					<key>subtext</key>
-					<string>Workflow options</string>
-					<key>title</key>
-					<string>wto</string>
-					<key>type</key>
-					<integer>0</integer>
-					<key>withspace</key>
-					<true></true>
-				</dict>
-				<key>type</key>
-				<string>alfred.workflow.input.scriptfilter</string>
-				<key>uid</key>
-				<string>C3603D8F-CBB2-4A62-AB29-CE0E460F88B3</string>
-				<key>version</key>
-				<integer>2</integer>
-			</dict>
-			<dict>
-				<key>config</key>
-				<dict>
 					<key>inputstring</key>
 					<string>{query}</string>
 					<key>matchcasesensitive</key>
@@ -470,7 +414,13 @@
 			</dict>
 		</array>
 		<key>readme</key>
-		<string>This workflow allows you to get a quick weather forecast from OpenWeather or Tomorrow.io.</string>
+		<string>Choose a weather provider, enter its API key, and set a default location. OpenWeather requires an active One Call subscription.
+
+- `wtd` shows the daily forecast.
+- `wth` shows the hourly forecast.
+- `wtr` lists the weather commands, including refresh.
+
+Upgrading? **Use Previous Settings** keeps your saved settings active. To manage them here, select your provider and enter your key and location.</string>
 		<key>uidata</key>
 		<dict>
 			<key>2D2CAE4A-DA46-43E8-970D-B8BCA6A02378</key>
@@ -522,13 +472,6 @@
 				<key>ypos</key>
 				<integer>70</integer>
 			</dict>
-			<key>C3603D8F-CBB2-4A62-AB29-CE0E460F88B3</key>
-			<dict>
-				<key>xpos</key>
-				<integer>230</integer>
-				<key>ypos</key>
-				<integer>160</integer>
-			</dict>
 			<key>D04E666C-E3F4-4059-8DFE-8B4B566D72D8</key>
 			<dict>
 				<key>xpos</key>
@@ -558,6 +501,250 @@
 				<integer>40</integer>
 			</dict>
 		</dict>
+		<key>userconfigurationconfig</key>
+		<array>
+			<dict>
+				<key>config</key>
+				<dict>
+					<key>default</key>
+					<string>legacy</string>
+					<key>pairs</key>
+					<array>
+						<array>
+							<string>Use Previous Settings (Upgrades Only)</string>
+							<string>legacy</string>
+						</array>
+						<array>
+							<string>OpenWeather</string>
+							<string>OpenWeather</string>
+						</array>
+						<array>
+							<string>Tomorrow.io</string>
+							<string>Tomorrow.io</string>
+						</array>
+					</array>
+				</dict>
+				<key>description</key>
+				<string>Choose a provider to configure Weather. The upgrade option uses your settings from an earlier version.</string>
+				<key>label</key>
+				<string>Weather Provider</string>
+				<key>type</key>
+				<string>popupbutton</string>
+				<key>variable</key>
+				<string>weather_service</string>
+			</dict>
+			<dict>
+				<key>config</key>
+				<dict>
+					<key>default</key>
+					<string></string>
+					<key>placeholder</key>
+					<string></string>
+					<key>required</key>
+					<false></false>
+					<key>trim</key>
+					<true></true>
+				</dict>
+				<key>description</key>
+				<string>Required for OpenWeather. Your key needs an active One Call subscription.</string>
+				<key>label</key>
+				<string>OpenWeather API Key</string>
+				<key>type</key>
+				<string>textfield</string>
+				<key>variable</key>
+				<string>openweather_api_key</string>
+			</dict>
+			<dict>
+				<key>config</key>
+				<dict>
+					<key>default</key>
+					<string></string>
+					<key>placeholder</key>
+					<string></string>
+					<key>required</key>
+					<false></false>
+					<key>trim</key>
+					<true></true>
+				</dict>
+				<key>description</key>
+				<string>Required for Tomorrow.io.</string>
+				<key>label</key>
+				<string>Tomorrow.io API Key</string>
+				<key>type</key>
+				<string>textfield</string>
+				<key>variable</key>
+				<string>tomorrow_io_api_key</string>
+			</dict>
+			<dict>
+				<key>config</key>
+				<dict>
+					<key>default</key>
+					<string></string>
+					<key>placeholder</key>
+					<string>Boston, MA</string>
+					<key>required</key>
+					<false></false>
+					<key>trim</key>
+					<true></true>
+				</dict>
+				<key>description</key>
+				<string>Enter a city with a state or country, or a ZIP code. Weather uses the first matching location.</string>
+				<key>label</key>
+				<string>Default Location</string>
+				<key>type</key>
+				<string>textfield</string>
+				<key>variable</key>
+				<string>weather_location</string>
+			</dict>
+			<dict>
+				<key>config</key>
+				<dict>
+					<key>default</key>
+					<string>US</string>
+					<key>pairs</key>
+					<array>
+						<array>
+							<string>US (°F)</string>
+							<string>US</string>
+						</array>
+						<array>
+							<string>Metric (°C)</string>
+							<string>Metric</string>
+						</array>
+					</array>
+				</dict>
+				<key>description</key>
+				<string></string>
+				<key>label</key>
+				<string>Units</string>
+				<key>type</key>
+				<string>popupbutton</string>
+				<key>variable</key>
+				<string>weather_units</string>
+			</dict>
+			<dict>
+				<key>config</key>
+				<dict>
+					<key>default</key>
+					<string>grzanka</string>
+					<key>pairs</key>
+					<array>
+						<array>
+							<string>Avman</string>
+							<string>avman</string>
+						</array>
+						<array>
+							<string>Chalkboard</string>
+							<string>chalkboard</string>
+						</array>
+						<array>
+							<string>Droplets</string>
+							<string>droplets</string>
+						</array>
+						<array>
+							<string>Grzanka</string>
+							<string>grzanka</string>
+						</array>
+						<array>
+							<string>Incredible</string>
+							<string>incredible</string>
+						</array>
+						<array>
+							<string>Klear</string>
+							<string>klear</string>
+						</array>
+						<array>
+							<string>Minimalist</string>
+							<string>minimalist</string>
+						</array>
+						<array>
+							<string>Simple 2</string>
+							<string>simple2</string>
+						</array>
+						<array>
+							<string>Stellar</string>
+							<string>stellar</string>
+						</array>
+					</array>
+				</dict>
+				<key>description</key>
+				<string></string>
+				<key>label</key>
+				<string>Icon Set</string>
+				<key>type</key>
+				<string>popupbutton</string>
+				<key>variable</key>
+				<string>weather_icons</string>
+			</dict>
+			<dict>
+				<key>config</key>
+				<dict>
+					<key>default</key>
+					<string>2006-1-2</string>
+					<key>pairs</key>
+					<array>
+						<array>
+							<string>2006-1-2</string>
+							<string>2006-1-2</string>
+						</array>
+						<array>
+							<string>Mon, Jan 2, 2006</string>
+							<string>Mon, Jan 2, 2006</string>
+						</array>
+						<array>
+							<string>Mon, 2 Jan 2006</string>
+							<string>Mon, 2 Jan 2006</string>
+						</array>
+						<array>
+							<string>1/2/2006</string>
+							<string>1/2/2006</string>
+						</array>
+						<array>
+							<string>2.1.2006</string>
+							<string>2.1.2006</string>
+						</array>
+						<array>
+							<string>2/1/2006</string>
+							<string>2/1/2006</string>
+						</array>
+					</array>
+				</dict>
+				<key>description</key>
+				<string></string>
+				<key>label</key>
+				<string>Date Format</string>
+				<key>type</key>
+				<string>popupbutton</string>
+				<key>variable</key>
+				<string>weather_date_format</string>
+			</dict>
+			<dict>
+				<key>config</key>
+				<dict>
+					<key>default</key>
+					<string>15:04</string>
+					<key>pairs</key>
+					<array>
+						<array>
+							<string>24-hour (15:04)</string>
+							<string>15:04</string>
+						</array>
+						<array>
+							<string>12-hour (3:04pm)</string>
+							<string>3:04pm</string>
+						</array>
+					</array>
+				</dict>
+				<key>description</key>
+				<string></string>
+				<key>label</key>
+				<string>Time Format</string>
+				<key>type</key>
+				<string>popupbutton</string>
+				<key>variable</key>
+				<string>weather_time_format</string>
+			</dict>
+		</array>
 		<key>version</key>
 		<string>1.7.1</string>
 		<key>webaddress</key>

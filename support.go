@@ -33,22 +33,6 @@ type Service interface {
 	Forecast(Location, map[string]string) (Weather, error)
 }
 
-// TimeFormats are the available time formats
-var TimeFormats = []string{
-	"15:04",
-	"3:04pm",
-}
-
-// DateFormats are the available time formats
-var DateFormats = []string{
-	"2006-1-2",
-	"Mon, Jan 2, 2006",
-	"Mon, 2 Jan 2006",
-	"1/2/2006",
-	"2.1.2006",
-	"2/1/2006",
-}
-
 var client = &http.Client{}
 
 func getIconFile(name string) string {
