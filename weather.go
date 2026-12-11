@@ -84,76 +84,69 @@ func getWeather(query string) (loc Location, weather Weather, err error) {
 		return
 	}
 
-	expired := time.Now().Sub(cache.Time).Minutes() >= 5.0 ||
-		time.Now().Format("1/2/2016") != cache.Time.Format("1/2/2016") ||
-		cache.Service != config.Service
-
-	if query == "" && !expired {
-		dlog.Printf("Using cached weather")
-		return config.Location, cache.Weather, nil
-	}
-
-	if query != "" {
-		var geos []Geocode
-		if geos, err = Locate(query); err != nil {
-			return
-		}
-		geo := geos[0]
-		loc = geo.Location()
-		dlog.Printf("got location")
-	} else {
+	useDefault := query == "" || query == config.DefaultLocation
+	if useDefault {
 		loc = config.Location
-		dlog.Printf("using configured location")
+		if config.DefaultLocation != "" {
+			if cache.LocationQuery == config.DefaultLocation && cache.Location.Name != "" {
+				loc = cache.Location
+			} else if loc, err = resolveLocation(config.DefaultLocation); err != nil {
+				return loc, weather, fmt.Errorf("check Default Location in Configure Workflow: %w", err)
+			}
+		}
+	} else if loc, err = resolveLocation(query); err != nil {
+		return
 	}
 
-	if loc.Name != config.Location.Name || expired {
-		switch config.Service {
-		case serviceOpenWeather:
-			service := NewOpenWeather(config.OpenWeatherKey)
-			if weather, err = service.Forecast(loc); err != nil {
-				return
-			}
-		case serviceTomorrowIo:
-			service := NewTomorrowIo(config.TomorrowIoKey)
-			if weather, err = service.Forecast(loc); err != nil {
-				return
-			}
-		}
+	now := time.Now()
+	if useDefault && cache.Location == loc && cache.LocationQuery == config.DefaultLocation &&
+		cache.Service == config.Service &&
+		now.Sub(cache.Time) < 5*time.Minute &&
+		now.Format("2006-01-02") == cache.Time.Format("2006-01-02") {
+		dlog.Printf("Using cached weather")
+		return loc, cache.Weather, nil
+	}
 
-		if loc.Name == config.Location.Name {
-			cache.Service = config.Service
-			cache.Time = time.Now()
-			cache.Weather = weather
-			if err := alfred.SaveJSON(cacheFile, &cache); err != nil {
-				dlog.Printf("Unable to save cache: %v", err)
-			}
+	switch config.Service {
+	case serviceOpenWeather:
+		service := NewOpenWeather(config.OpenWeatherKey)
+		weather, err = service.Forecast(loc)
+	case serviceTomorrowIo:
+		service := NewTomorrowIo(config.TomorrowIoKey)
+		weather, err = service.Forecast(loc)
+	}
+
+	if err == nil && useDefault {
+		cache.Service = config.Service
+		cache.Location = loc
+		cache.LocationQuery = config.DefaultLocation
+		cache.Time = time.Now()
+		cache.Weather = weather
+		if err := alfred.SaveJSON(cacheFile, &cache); err != nil {
+			dlog.Printf("Unable to save cache: %v", err)
 		}
-	} else {
-		weather = cache.Weather
 	}
 
 	return
 }
 
 func validateConfig() error {
-	if config.Service == "" {
-		return fmt.Errorf("Please choose a service")
-	}
-
 	hasKey := false
 	switch config.Service {
 	case serviceOpenWeather:
 		hasKey = config.OpenWeatherKey != ""
 	case serviceTomorrowIo:
 		hasKey = config.TomorrowIoKey != ""
+	default:
+		return fmt.Errorf("choose a weather provider in Configure Workflow")
 	}
 
 	if !hasKey {
-		return fmt.Errorf("Please add an API key for %s", config.Service)
+		return fmt.Errorf("add a %s API key in Configure Workflow", config.Service)
 	}
 
-	if config.Location.Name == "" {
-		return fmt.Errorf("Please set a default location")
+	if config.DefaultLocation == "" && config.Location.Name == "" {
+		return fmt.Errorf("set a default location in Configure Workflow")
 	}
 
 	return nil

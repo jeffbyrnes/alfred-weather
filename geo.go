@@ -65,11 +65,23 @@ func (g *Geocode) Location() (l Location) {
 	return
 }
 
+func resolveLocation(query string) (Location, error) {
+	locations, err := Locate(query)
+	if err != nil {
+		return Location{}, err
+	}
+	if len(locations) == 0 {
+		return Location{}, fmt.Errorf("no location found for %q", query)
+	}
+	return locations[0].Location(), nil
+}
+
 func get(url string, params map[string]string) (data []byte, err error) {
 	var request *http.Request
 	if request, err = http.NewRequest("GET", url, nil); err != nil {
 		return
 	}
+	request.Header.Set("User-Agent", "alfred-weather (https://github.com/jason0x43/alfred-weather)")
 
 	if params != nil {
 		values := request.URL.Query()

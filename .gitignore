@@ -1,4 +1,5 @@
 fio.json
 wund.json
 workflow/alfred-weather
+workflow/prefs.plist
 *.alfredworkflow

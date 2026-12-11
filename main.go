@@ -11,26 +11,14 @@ import (
 )
 
 var cacheFile string
-var configFile string
 var workflow alfred.Workflow
 
-type configStruct struct {
-	Service        string   `desc:"Service to use"`
-	OpenWeatherKey string   `desc:"Your API key for OpenWeather"`
-	TomorrowIoKey  string   `desc:"Your API key for Tomorrow.io"`
-	Icons          string   `desc:"Icon set"`
-	DateFormat     string   `desc:"Date format"`
-	TimeFormat     string   `desc:"Time format"`
-	Location       Location `desc:"Default location"`
-	Units          units    `desc:"Units"`
-}
-
-var config configStruct
-
 var cache struct {
-	Weather Weather
-	Time    time.Time
-	Service string
+	Weather       Weather
+	Time          time.Time
+	Service       string
+	Location      Location
+	LocationQuery string
 }
 
 var dlog = log.New(os.Stderr, "[weather] ", log.LstdFlags)
@@ -45,40 +33,18 @@ func main() {
 
 	workflow.UpdateIcon = "notice.png"
 
-	configFile = path.Join(workflow.DataDir(), "config.json")
+	config = loadConfig(path.Join(workflow.DataDir(), "config.json"))
 	cacheFile = path.Join(workflow.CacheDir(), "cache.json")
 
-	dlog.Println("Using config file", configFile)
 	dlog.Println("Using cache file", cacheFile)
-
-	if err := alfred.LoadJSON(configFile, &config); err == nil {
-		dlog.Println("loaded config")
-	}
 
 	if err := alfred.LoadJSON(cacheFile, &cache); err == nil {
 		dlog.Println("loaded cache")
 	}
 
-	if config.TimeFormat == "" {
-		config.TimeFormat = TimeFormats[0]
-	}
-
-	if config.DateFormat == "" {
-		config.DateFormat = DateFormats[0]
-	}
-
-	if config.Icons == "" {
-		config.Icons = "grzanka"
-	}
-
-	if config.Units == "" {
-		config.Units = unitsUS
-	}
-
 	commands := []alfred.Command{
 		DailyCommand{},
 		HourlyCommand{},
-		OptionsCommand{},
 		RefreshCommand{},
 	}
 
